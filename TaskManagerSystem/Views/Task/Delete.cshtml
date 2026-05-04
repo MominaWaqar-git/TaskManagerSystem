@@ -1,0 +1,85 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = null;
+}
+
+@model TaskManagerSystem.Models.TaskItem
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Delete Task</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* SAME DARK THEME */
+            background: linear-gradient(135deg,#141e30,#243b55);
+            font-family: Segoe UI;
+            color: white;
+        }
+
+        .card-box {
+            width: 400px;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .btn-custom {
+            width: 100%;
+            border-radius: 30px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .warning-text {
+            color: #ff6b6b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card-box">
+
+    <h3 class="warning-text">⚠️ Delete Task</h3>
+
+    <p>Are you sure you want to delete this task?</p>
+
+    <h4 class="mb-3">@Model.Title</h4>
+
+    <form method="post">
+
+        <input type="hidden" name="Id" value="@Model.Id" />
+
+        <button class="btn btn-danger btn-custom">
+            Yes, Delete
+        </button>
+
+        <a href="/Task" class="btn btn-light btn-custom">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>
